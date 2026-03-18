@@ -1,0 +1,18 @@
+{
+  "pc_mac": "AA:BB:CC:DD:EE:FF",
+  "pc_ip": "192.168.1.100",
+  "pc_password": "5005",
+  "pc_username": "",
+  "wol_broadcast": "192.168.1.255",
+  "wol_port": 9,
+  "hid_device": "/dev/hidg0",
+  "claude_api_key": "YOUR_CLAUDE_API_KEY_HERE",
+  "claude_model": "claude-sonnet-4-6",
+  "allowed_phone": "49XXXXXXXXXX@c.us",
+  "controller_port": 5000,
+  "startup_wait_timeout": 180,
+  "login_settle_time": 15,
+  "desktop_settle_time": 10,
+  "browser_command": "chrome",
+  "claude_url": "https://claude.ai"
+}

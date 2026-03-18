@@ -1,0 +1,14 @@
+{
+  "name": "raspi-whatsapp-bot",
+  "version": "1.0.0",
+  "description": "WhatsApp Bot zur Steuerung des Raspberry Pi PC Controllers",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node bot.js"
+  },
+  "dependencies": {
+    "whatsapp-web.js": "^1.23.0",
+    "qrcode-terminal": "^0.12.0",
+    "axios": "^1.6.0"
+  }
+}
