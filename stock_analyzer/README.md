@@ -1,8 +1,21 @@
 # Stock Screenshot Analyzer
 
-Minimalistische Web-App: Chart-Screenshot hochladen → Claude Vision (Opus 5)
-gibt **LONG / SHORT / WAIT** mit Begründung. Zusätzlich ein Kalender für
-Quartalszahlen.
+Minimalistische Web-App: Chart-Screenshot hochladen → **LONG / SHORT / WAIT**
+mit Begründung. Zusätzlich ein Kalender für Quartalszahlen.
+
+Zwei Engines:
+- **Claude Vision (Opus 5)** — falls `ANTHROPIC_API_KEY` (oder `claude_api_key`
+  in `../config.json`) gesetzt ist.
+- **Heuristik (offline)** — Fallback ohne Key. Kombiniert drei Signale:
+  1. **Chart-Farbanalyse** — Anteil grüner vs. roter Kerzen, vertikale
+     Position (Bull über Bear = Aufwärts), horizontales Momentum.
+  2. **News-Sentiment** — Schlagzeilen per RSS von Yahoo Finance und Google
+     News zum Ticker, Bewertung mit DE/EN-Wortliste.
+  3. **Event-Nähe** — Tage bis zum nächsten Eintrag im Quartalszahlen-
+     Kalender. ≤ 2 Tage → automatisch WAIT (Event-Risiko).
+
+  Gewichtung 45 / 35 / 20 %; ohne erreichbare News wird die News-Gewichtung
+  auf Bild (70 %) und Event (30 %) umverteilt.
 
 ## Start
 

@@ -4,6 +4,8 @@ const preview = document.getElementById("preview");
 const dropLabel = document.getElementById("dropLabel");
 const analyzeBtn = document.getElementById("analyze");
 const hint = document.getElementById("hint");
+const tickerInput = document.getElementById("ticker");
+const engineBadge = document.getElementById("engineBadge");
 const result = document.getElementById("result");
 const errorBox = document.getElementById("error");
 
@@ -48,6 +50,7 @@ analyzeBtn.addEventListener("click", async () => {
   const fd = new FormData();
   fd.append("screenshot", currentFile);
   fd.append("hint", hint.value);
+  fd.append("ticker", tickerInput.value);
   try {
     const res = await fetch("/api/analyze", { method: "POST", body: fd });
     const data = await res.json();
@@ -92,8 +95,40 @@ function renderResult(d) {
     wrap.innerHTML = `<dt>${k}</dt><dd>${v}</dd>`;
     levels.appendChild(wrap);
   });
+  const comp = document.getElementById("components");
+  if (d.components) {
+    const c = d.components;
+    const parts = [
+      `Engine: ${d.engine || "?"}`,
+      `Bild ${fmt(c.image)}`,
+      `News ${fmt(c.news)} (${c.headlines_fetched} Headlines)`,
+      `Event ${fmt(c.event)}`,
+      `Σ ${fmt(c.combined)}`,
+    ];
+    if (c.days_to_earnings != null) parts.push(`Earnings in ${c.days_to_earnings}d`);
+    comp.textContent = parts.join(" · ");
+    comp.hidden = false;
+  } else {
+    comp.hidden = true;
+  }
   result.hidden = false;
 }
+
+function fmt(n) {
+  if (n == null || isNaN(n)) return "–";
+  const s = n > 0 ? "+" : "";
+  return s + n.toFixed(2);
+}
+
+async function loadEngine() {
+  try {
+    const res = await fetch("/api/status");
+    const data = await res.json();
+    engineBadge.textContent = data.engine === "claude" ? "Claude Vision" : "Heuristik (offline)";
+    engineBadge.className = "engine-badge " + data.engine;
+  } catch {}
+}
+loadEngine();
 
 // --- Calendar ---
 const cal = document.getElementById("calendar");

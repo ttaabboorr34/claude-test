@@ -11,6 +11,9 @@ from pathlib import Path
 import anthropic
 from flask import Flask, jsonify, render_template, request
 
+import heuristic  # local module
+
+
 BASE_DIR = Path(__file__).resolve().parent
 EARNINGS_FILE = BASE_DIR / "earnings.json"
 CONFIG_FILE = BASE_DIR.parent / "config.json"
@@ -135,8 +138,22 @@ def analyze():
     if not raw:
         return jsonify({"error": "Datei ist leer."}), 400
 
-    b64 = base64.standard_b64encode(raw).decode("utf-8")
     hint = (request.form.get("hint") or "").strip()
+    ticker_form = (request.form.get("ticker") or "").strip().upper() or None
+    engine = (request.form.get("engine") or "").strip().lower()
+
+    # Ohne API-Key -> Heuristik. Auch erzwingbar per engine=heuristic.
+    if engine == "heuristic" or not _load_api_key():
+        result = heuristic.analyze(
+            raw_image=raw,
+            ticker=ticker_form,
+            earnings=_load_earnings(),
+            hint=hint,
+        )
+        result["_analyzed_at"] = datetime.utcnow().isoformat(timespec="seconds") + "Z"
+        return jsonify(result)
+
+    b64 = base64.standard_b64encode(raw).decode("utf-8")
     user_text = "Analysiere diesen Chart und gib eine Empfehlung."
     if hint:
         user_text += f"\n\nZusatzinfo: {hint}"
@@ -182,7 +199,13 @@ def analyze():
     if rec not in {"LONG", "SHORT", "WAIT"}:
         result["recommendation"] = "WAIT"
     result["_analyzed_at"] = datetime.utcnow().isoformat(timespec="seconds") + "Z"
+    result.setdefault("engine", "claude")
     return jsonify(result)
+
+
+@app.route("/api/status")
+def status():
+    return jsonify({"engine": "claude" if _load_api_key() else "heuristic"})
 
 
 @app.route("/api/earnings", methods=["GET"])

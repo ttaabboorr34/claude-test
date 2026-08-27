@@ -1,0 +1,50 @@
+[
+  {
+    "ticker": "AAPL",
+    "name": "Apple",
+    "date": "2026-01-30",
+    "note": "Q1"
+  },
+  {
+    "ticker": "MSFT",
+    "name": "Microsoft",
+    "date": "2026-01-28",
+    "note": "Q2"
+  },
+  {
+    "ticker": "NVDA",
+    "name": "Nvidia",
+    "date": "2026-02-26",
+    "note": "Q4"
+  },
+  {
+    "ticker": "TSLA",
+    "name": "Tesla",
+    "date": "2026-01-29",
+    "note": "Q4"
+  },
+  {
+    "ticker": "GOOGL",
+    "name": "Alphabet",
+    "date": "2026-02-04",
+    "note": "Q4"
+  },
+  {
+    "ticker": "AMZN",
+    "name": "Amazon",
+    "date": "2026-02-05",
+    "note": "Q4"
+  },
+  {
+    "ticker": "META",
+    "name": "Meta",
+    "date": "2026-01-29",
+    "note": "Q4"
+  },
+  {
+    "ticker": "SAP",
+    "name": "SAP",
+    "date": "2026-01-28",
+    "note": "Q4"
+  }
+]

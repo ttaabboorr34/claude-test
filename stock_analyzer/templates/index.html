@@ -20,8 +20,12 @@
         <div id="dropLabel">Screenshot hierher ziehen oder klicken</div>
         <img id="preview" alt="" hidden />
       </label>
-      <textarea id="hint" rows="2" placeholder="Optional: Ticker, Timeframe, Kontext..."></textarea>
-      <button id="analyze" disabled>Analysieren</button>
+      <input id="ticker" placeholder="Ticker (z.B. AAPL) — für News-Sentiment im Offline-Modus" maxlength="10" />
+      <textarea id="hint" rows="2" placeholder="Optional: Timeframe, Kontext..."></textarea>
+      <div class="engine-row">
+        <button id="analyze" disabled>Analysieren</button>
+        <span id="engineBadge" class="engine-badge">–</span>
+      </div>
 
       <div id="result" class="result" hidden>
         <div class="rec" id="rec">–</div>
@@ -34,6 +38,7 @@
         <p id="reasoning"></p>
         <ul id="signals"></ul>
         <dl id="levels" class="levels"></dl>
+        <div id="components" class="components" hidden></div>
       </div>
       <div id="error" class="error" hidden></div>
     </section>
