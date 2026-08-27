@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stock Screenshot Analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header>
+    <h1>Stock Analyzer</h1>
+    <p class="sub">Screenshot rein &rarr; Long / Short / Wait raus.</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Chart analysieren</h2>
+      <label id="drop" for="file" class="drop">
+        <input type="file" id="file" accept="image/*" hidden />
+        <div id="dropLabel">Screenshot hierher ziehen oder klicken</div>
+        <img id="preview" alt="" hidden />
+      </label>
+      <textarea id="hint" rows="2" placeholder="Optional: Ticker, Timeframe, Kontext..."></textarea>
+      <button id="analyze" disabled>Analysieren</button>
+
+      <div id="result" class="result" hidden>
+        <div class="rec" id="rec">–</div>
+        <div class="meta">
+          <span id="confidence"></span>
+          <span id="risk"></span>
+          <span id="ticker"></span>
+          <span id="timeframe"></span>
+        </div>
+        <p id="reasoning"></p>
+        <ul id="signals"></ul>
+        <dl id="levels" class="levels"></dl>
+      </div>
+      <div id="error" class="error" hidden></div>
+    </section>
+
+    <section class="panel">
+      <h2>Quartalszahlen-Kalender</h2>
+      <form id="addForm" class="add">
+        <input id="e-ticker" placeholder="Ticker" maxlength="10" required />
+        <input id="e-name" placeholder="Name (optional)" />
+        <input id="e-date" type="date" required />
+        <input id="e-note" placeholder="Notiz (z.B. Q4)" />
+        <button type="submit">+</button>
+      </form>
+      <ul id="calendar" class="calendar"></ul>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
